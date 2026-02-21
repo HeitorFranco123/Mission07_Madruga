@@ -1,0 +1,84 @@
+@model Mission07_Madruga.Models.ViewModels.MovieEditViewModel
+
+<div class="container mt-4">
+    <h2 class="mb-3">Edit Movie</h2>
+
+    <form asp-action="Edit" method="post" class="card p-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="MovieId" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Year" class="form-label"></label>
+            <input asp-for="Year" class="form-control" />
+            <span asp-validation-for="Year" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+                <option value="">-- Select Category --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Director" class="form-label"></label>
+            <input asp-for="Director" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Rating" class="form-label"></label>
+            <input asp-for="Rating" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Edited</label><br />
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="Edited" value="true" id="EditedYes" />
+                <label class="form-check-label" for="EditedYes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="Edited" value="false" id="EditedNo" />
+                <label class="form-check-label" for="EditedNo">No</label>
+            </div>
+            <div><span asp-validation-for="Edited" class="text-danger"></span></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Copied To Plex</label><br />
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="CopiedToPlex" value="true" id="PlexYes" />
+                <label class="form-check-label" for="PlexYes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" asp-for="CopiedToPlex" value="false" id="PlexNo" />
+                <label class="form-check-label" for="PlexNo">No</label>
+            </div>
+            <div><span asp-validation-for="CopiedToPlex" class="text-danger"></span></div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LentTo" class="form-label"></label>
+            <input asp-for="LentTo" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-success" type="submit">Save</button>
+            <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
